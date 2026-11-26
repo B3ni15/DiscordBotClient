@@ -1,11 +1,12 @@
 import type { NextRequest } from "next/server";
 import { db } from "@/lib/server/db";
 import { exchangeCode, oauthConfig } from "@/lib/server/discordOAuth";
+import { publicOrigin } from "@/lib/server/publicOrigin";
 import { createSession, newId, takeOAuthState } from "@/lib/server/session";
 
 /** Where Discord sends the browser back to after a sign-in. */
 export async function GET(request: NextRequest) {
-  const origin = request.nextUrl.origin;
+  const origin = publicOrigin(request);
   const config = oauthConfig(origin);
   if (!config) return Response.redirect(`${origin}/?auth=unavailable`, 302);
 
